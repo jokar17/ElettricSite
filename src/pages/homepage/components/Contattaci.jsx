@@ -9,7 +9,7 @@ export default function Contattaci() {
           Contattaci in qualsiasi momento! Verrai ricontattato al più presto per
           rispondere alle tue esigenze con competenza e professionalità.
         </Text>
-        <Button width={{ base: "full", md: "lg" }} variant="outline">
+        <Button mx="32" width={{ base: "full", md: "xs" }} variant="outline">
           Outline
         </Button>
       </Flex>
