@@ -11,6 +11,7 @@ import {
 } from "@chakra-ui/react";
 import { CiMenuBurger } from "react-icons/ci";
 import { IoMdClose } from "react-icons/io";
+import logo from "./../../../../../../logo.jpg";
 
 const CustomLink = ({ children, ...props }) => {
   return (
@@ -30,11 +31,7 @@ const Footer = () => {
       >
         <Box maxW="300px">
           <Link href="https://templateskart.com" isExternal>
-            <Image
-              w="100px"
-              src="/assets/images/layouts/hero_image.png"
-              alt="TemplatesKart Logo"
-            />
+            <Image w="100px" src={logo} alt="TemplatesKart Logo" />
           </Link>
           <Text mt={2} color="gray.500" fontSize="md">
             Build fully functional accessible web applications faster than ever
@@ -44,27 +41,22 @@ const Footer = () => {
         <HStack
           spacing={4}
           display={{ base: "none", sm: "flex" }}
-          justifyContent={{ sm: "space-between", md: "normal" }}
+          justifyContent={{ sm: "space-evenly", md: "space-between" }}
         >
-          <FooterSection title="About">
-            <CustomLink href="#">Contribute</CustomLink>
-            <CustomLink href="#">Media assets</CustomLink>
-            <CustomLink href="#">Changelog</CustomLink>
-            <CustomLink href="#">Releases</CustomLink>
+          <FooterSection title="Naviga">
+            <CustomLink href="#">Home</CustomLink>
+            <CustomLink href="#">chi siamo</CustomLink>
+            <CustomLink href="#">servizi</CustomLink>
+            <CustomLink href="#">contatti</CustomLink>
           </FooterSection>
 
-          <FooterSection title="Community">
-            <CustomLink href="#">Chat on Discord</CustomLink>
-            <CustomLink href="#">Follow on Twitter</CustomLink>
-            <CustomLink href="#">Follow on GitHub</CustomLink>
-            <CustomLink href="#">GitHub discussions</CustomLink>
-          </FooterSection>
-
-          <FooterSection title="Project">
-            <CustomLink href="#">TemplatesKart</CustomLink>
-            <CustomLink href="#">Documentation</CustomLink>
-            <CustomLink href="#">GitHub organization</CustomLink>
-            <CustomLink href="#">npm organization</CustomLink>
+          <FooterSection title="contatti">
+            <CustomLink href="#">Telefono: +39 333 444 5577</CustomLink>
+            <CustomLink href="#">Email: futurelettra@gmail.com</CustomLink>
+            <CustomLink href="#">
+              dove trovarci: Via Delle Industrie 10,
+              <br /> 21040 Torba di Gornate (VA)
+            </CustomLink>
           </FooterSection>
         </HStack>
       </Stack>

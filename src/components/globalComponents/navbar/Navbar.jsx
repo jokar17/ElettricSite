@@ -1,11 +1,12 @@
 import { useState } from "react";
-import { Box, Flex, Link, Text, Stack, Container } from "@chakra-ui/react";
+import { Box, Flex, Text, Stack, Container } from "@chakra-ui/react";
 import { Icon } from "@chakra-ui/react";
 import { CiMenuBurger } from "react-icons/ci";
 import { IoMdClose } from "react-icons/io";
 import ToggleMode from "./../ToggleMode";
 
 import logo from "./../../../../../../logo.jpg";
+import { Link } from "react-router-dom";
 
 const Logo = (props) => {
   return (
@@ -33,8 +34,10 @@ const MenuToggle = ({ toggle, isOpen }) => {
 
 const MenuItem = ({ children, to = "/", ...rest }) => {
   return (
-    <Link href={to} {...rest}>
-      <Text display="block">{children}</Text>
+    <Link to={to} {...rest}>
+      <Text display="block" color="black">
+        {children}
+      </Text>
     </Link>
   );
 };
@@ -54,9 +57,9 @@ const MenuLinks = ({ isOpen }) => {
         pt={[4, 4, 0, 0]}
       >
         <MenuItem to="/">Home</MenuItem>
-        <MenuItem to="/how">Chi siamo</MenuItem>
-        <MenuItem to="/about">Prodotti</MenuItem>
-        <MenuItem to="/contact">Servizi</MenuItem>
+        <MenuItem to="/about">Chi siamo</MenuItem>
+        <MenuItem to="/product">Prodotti</MenuItem>
+        <MenuItem to="/service">Servizi</MenuItem>
         <MenuItem to="/contact">Contatti</MenuItem>
       </Stack>
     </Box>

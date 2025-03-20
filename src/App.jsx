@@ -6,13 +6,22 @@ import { Button, Container, HStack } from "@chakra-ui/react";
 import NavBar from "./components/globalComponents/navbar/Navbar";
 import Footer from "./components/globalComponents/footer/Footer";
 import Home from "./pages/homepage/Home";
+import { BrowserRouter, Route, Routes } from "react-router-dom";
+import { About } from "./pages/aboutUs/About";
 
 function App() {
   return (
     <>
-      <NavBar />
-      <Home />
-      <Footer />
+      <BrowserRouter>
+        <NavBar />
+        <div>
+          <Routes>
+            <Route exact path="/" element={<Home />} />
+            <Route path="/about" element={<About />} />
+          </Routes>
+        </div>
+        <Footer />
+      </BrowserRouter>
     </>
   );
 }
