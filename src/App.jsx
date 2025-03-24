@@ -8,6 +8,7 @@ import Footer from "./components/globalComponents/footer/Footer";
 import Home from "./pages/homepage/Home";
 import { BrowserRouter, Route, Routes } from "react-router-dom";
 import { About } from "./pages/aboutUs/About";
+import Contatti from "./pages/contatti/Contatti";
 
 function App() {
   return (
@@ -18,6 +19,7 @@ function App() {
           <Routes>
             <Route exact path="/" element={<Home />} />
             <Route path="/about" element={<About />} />
+            <Route path="/contact" element={<Contatti />} />
           </Routes>
         </div>
         <Footer />

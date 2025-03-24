@@ -58,8 +58,6 @@ const MenuLinks = ({ isOpen }) => {
       >
         <MenuItem to="/">Home</MenuItem>
         <MenuItem to="/about">Chi siamo</MenuItem>
-        <MenuItem to="/product">Prodotti</MenuItem>
-        <MenuItem to="/service">Servizi</MenuItem>
         <MenuItem to="/contact">Contatti</MenuItem>
       </Stack>
     </Box>

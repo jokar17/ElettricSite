@@ -50,7 +50,7 @@ const Footer = () => {
             <CustomLink href="#">contatti</CustomLink>
           </FooterSection>
 
-          <FooterSection title="contatti">
+          <FooterSection title="Contatti">
             <CustomLink href="#">Telefono: +39 333 444 5577</CustomLink>
             <CustomLink href="#">Email: futurelettra@gmail.com</CustomLink>
             <CustomLink href="#">
@@ -71,29 +71,20 @@ const Footer = () => {
         <Text fontSize="md">
           Built by{" "}
           <Link
-            href="https://github.com/MA-Ahmad"
+            target="_blank"
+            href="https://github.com/jokar17"
             textDecoration="underline"
             _hover={{ textDecoration: "underline" }}
             isExternal
           >
-            Muhammad Ahmad
+            Mounir Jokar
           </Link>
         </Text>
         <Stack spacing={2} direction={{ base: "column", md: "row" }}>
           <Button
+            display={{ base: "block", sm: "none" }}
             as={Link}
-            href="https://github.com/your-repo"
-            rounded="md"
-            colorScheme="gray"
-          >
-            <Icon>
-              <IoMdClose />
-            </Icon>
-            GitHub Discussions
-          </Button>
-          <Button
-            as={Link}
-            href="https://discord.com/your-server"
+            href="https://github.com/jokar17"
             rounded="md"
             color="white"
             bg="purple.500"
@@ -102,7 +93,7 @@ const Footer = () => {
             <Icon>
               <IoMdClose />
             </Icon>
-            Discord Community
+            Contattaci
           </Button>
         </Stack>
       </Stack>
@@ -112,11 +103,11 @@ const Footer = () => {
 
 const FooterSection = ({ title, children }) => {
   return (
-    <VStack spacing={4} alignItems="flex-start">
+    <VStack spacing={1} alignItems="flex-start">
       <Text fontSize="md" fontWeight="bold">
         {title}
       </Text>
-      <VStack spacing={2} alignItems="flex-start" color="gray.500">
+      <VStack spacing={1} alignItems="flex-start" color="gray.500">
         {children}
       </VStack>
     </VStack>
