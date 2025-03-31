@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Box, Flex, Text, Stack, Container } from "@chakra-ui/react";
 import { Icon } from "@chakra-ui/react";
 import { CiMenuBurger } from "react-icons/ci";
@@ -6,7 +6,7 @@ import { IoMdClose } from "react-icons/io";
 import ToggleMode from "./../ToggleMode";
 
 import logo from "./../../../../../../logo.jpg";
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 
 const Logo = (props) => {
   return (
@@ -85,9 +85,14 @@ const NavBarContainer = ({ children, ...props }) => {
 const NavBar = (props) => {
   const [isOpen, setIsOpen] = useState(false);
   const toggle = () => setIsOpen(!isOpen);
+  const location = useLocation();
+
+  useEffect(() => {
+    setIsOpen(false);
+  }, [location]);
 
   return (
-    <Container fluid>
+    <Container maxW="Container.xl">
       <NavBarContainer {...props}>
         <Logo w="100px" lg={{ w: "300px" }} />
         <ToggleMode />

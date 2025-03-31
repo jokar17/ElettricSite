@@ -66,9 +66,9 @@ function Slide({ titolo, image, descrizione }) {
 
 export default function Servizi() {
   return (
-    <Container maxWidth="9xl">
+    <Container maxW="container.xl">
       <Center>
-        <Text my="16" textStyle="5xl">
+        <Text pt="12" pb="4" textStyle="5xl">
           I nostri servizi
         </Text>
       </Center>
@@ -78,7 +78,7 @@ export default function Servizi() {
           spaceBetween={30}
           loop={true}
           autoplay={{
-            delay: 25500,
+            delay: 2500,
             disableOnInteraction: true,
           }}
           pagination={{
@@ -87,6 +87,23 @@ export default function Servizi() {
           navigation={true}
           modules={[Pagination, Navigation, Autoplay]}
           className="mySwiper"
+          breakpoints={{
+            // Schermi piccoli (smartphone)
+            250: {
+              slidesPerView: 1,
+              spaceBetween: 10,
+            },
+            // Tablet
+            768: {
+              slidesPerView: 2,
+              spaceBetween: 20,
+            },
+            // Desktop
+            1024: {
+              slidesPerView: 3,
+              spaceBetween: 30,
+            },
+          }}
         >
           {arraySlide.map((item) => {
             const { titolo, image, descrizione } = item;

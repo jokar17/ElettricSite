@@ -1,18 +1,35 @@
-import { Button, Center, Flex, Text } from "@chakra-ui/react";
+import {
+  Button,
+  Flex,
+  Text,
+  VStack,
+  Heading,
+  Container,
+} from "@chakra-ui/react";
 
 export default function Contattaci() {
   return (
-    <>
-      <Flex direction="column" align="center" my="32">
-        <Text textStyle="xl">Contattaci!</Text>
-        <Text>
-          Contattaci in qualsiasi momento! Verrai ricontattato al più presto per
-          rispondere alle tue esigenze con competenza e professionalità.
+    <Container maxW="container.md" py={16}>
+      <Flex direction="column" align="center" textAlign="center">
+        <Heading size="xl" mb={4} color="teal.500">
+          Contattaci!
+        </Heading>
+        <Text fontSize="lg" maxW="600px" mb={6} color="gray.600">
+          Siamo qui per aiutarti! Compila il modulo di contatto o chiamaci, e un
+          nostro esperto ti ricontatterà al più presto.
         </Text>
-        <Button mx="32" width={{ base: "full", md: "xs" }} variant="outline">
-          Outline
+        <Button
+          colorScheme="teal"
+          size="lg"
+          px={8}
+          py={6}
+          fontSize="md"
+          fontWeight="bold"
+          _hover={{ bg: "teal.600" }}
+        >
+          Contattaci ora
         </Button>
       </Flex>
-    </>
+    </Container>
   );
 }

@@ -8,45 +8,44 @@ import {
   Text,
   Button,
   Icon,
+  Container,
 } from "@chakra-ui/react";
+import { Link as RouterLink } from "react-router-dom";
 import { CiMenuBurger } from "react-icons/ci";
 import { IoMdClose } from "react-icons/io";
 import logo from "./../../../../../../logo.jpg";
 
-const CustomLink = ({ children, ...props }) => {
+const CustomLink = ({ children, to, ...props }) => {
   return (
-    <Link fontSize="sm" _hover={{ textDecoration: "underline" }} {...props}>
+    <RouterLink fontSize="sm" to={to} {...props}>
       {children}
-    </Link>
+    </RouterLink>
   );
 };
 
 const Footer = () => {
   return (
-    <Box p={{ base: 5, md: 8 }} maxW="7xl" marginInline="auto">
-      <Stack
-        spacing={{ base: 8, md: 0 }}
-        justifyContent="space-between"
-        direction={{ base: "column", md: "row" }}
-      >
-        <Box maxW="300px">
-          <Link href="https://templateskart.com" isExternal>
-            <Image w="100px" src={logo} alt="TemplatesKart Logo" />
-          </Link>
-          <Text mt={2} color="gray.500" fontSize="md">
-            Build fully functional accessible web applications faster than ever
-          </Text>
-        </Box>
-
-        <HStack
-          spacing={4}
-          display={{ base: "none", sm: "flex" }}
-          justifyContent={{ sm: "space-evenly", md: "space-between" }}
+    <Container maxW="container.lg">
+      <Box p={{ base: 5, md: 8 }} marginInline="auto">
+        <Stack
+          spacing={{ base: 8, md: 0 }}
+          justifyContent="space-between"
+          direction={{ base: "column", md: "row" }}
         >
+          <Box maxW="300px">
+            <Link href="https://templateskart.com" isExternal>
+              <Image w="100px" src={logo} alt="TemplatesKart Logo" />
+            </Link>
+            <Text mt={2} color="gray.500" fontSize="md">
+              Build fully functional accessible web applications faster than
+              ever
+            </Text>
+          </Box>
+
           <FooterSection title="Naviga">
-            <CustomLink href="#">Home</CustomLink>
-            <CustomLink href="#">chi siamo</CustomLink>
-            <CustomLink href="#">servizi</CustomLink>
+            <CustomLink to="/">Home</CustomLink>
+            <CustomLink to="/about">chi siamo</CustomLink>
+            <CustomLink to="/contact">servizi</CustomLink>
             <CustomLink href="#">contatti</CustomLink>
           </FooterSection>
 
@@ -58,52 +57,56 @@ const Footer = () => {
               <br /> 21040 Torba di Gornate (VA)
             </CustomLink>
           </FooterSection>
-        </HStack>
-      </Stack>
-
-      <Box my={4} />
-
-      <Stack
-        direction={{ base: "column", md: "row" }}
-        spacing={3}
-        justifyContent="space-between"
-      >
-        <Text fontSize="md">
-          Built by{" "}
-          <Link
-            target="_blank"
-            href="https://github.com/jokar17"
-            textDecoration="underline"
-            _hover={{ textDecoration: "underline" }}
-            isExternal
-          >
-            Mounir Jokar
-          </Link>
-        </Text>
-        <Stack spacing={2} direction={{ base: "column", md: "row" }}>
-          <Button
-            display={{ base: "block", sm: "none" }}
-            as={Link}
-            href="https://github.com/jokar17"
-            rounded="md"
-            color="white"
-            bg="purple.500"
-            _hover={{ bg: "purple.600" }}
-          >
-            <Icon>
-              <IoMdClose />
-            </Icon>
-            Contattaci
-          </Button>
         </Stack>
-      </Stack>
-    </Box>
+
+        <Box my={4} />
+
+        <Stack
+          direction={{ base: "column", md: "row" }}
+          spacing={3}
+          justifyContent="space-between"
+        >
+          <Text fontSize="md">
+            Built by{" "}
+            <Link
+              target="_blank"
+              href="https://github.com/jokar17"
+              textDecoration="underline"
+              _hover={{ textDecoration: "underline" }}
+              isExternal
+            >
+              Mounir Jokar
+            </Link>
+          </Text>
+          <Stack spacing={2} direction={{ base: "column", md: "row" }}>
+            <Button
+              display={{ base: "block", md: "none" }}
+              as={Link}
+              href="https://github.com/jokar17"
+              rounded="md"
+              color="white"
+              bg="purple.500"
+              _hover={{ bg: "purple.600" }}
+            >
+              <Icon>
+                <IoMdClose />
+              </Icon>
+              Contattaci
+            </Button>
+          </Stack>
+        </Stack>
+      </Box>
+    </Container>
   );
 };
 
 const FooterSection = ({ title, children }) => {
   return (
-    <VStack spacing={1} alignItems="flex-start">
+    <VStack
+      spacing={1}
+      alignItems="flex-start"
+      display={{ base: "none", md: "block" }}
+    >
       <Text fontSize="md" fontWeight="bold">
         {title}
       </Text>
