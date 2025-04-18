@@ -81,12 +81,12 @@ const Footer = () => {
           <Stack spacing={2} direction={{ base: "column", md: "row" }}>
             <Button
               display={{ base: "block", md: "none" }}
-              as={Link}
-              href="https://github.com/jokar17"
+              as={RouterLink}
+              to="/contact"
               rounded="md"
               color="white"
-              bg="purple.500"
-              _hover={{ bg: "purple.600" }}
+              bg="green.500"
+              _hover={{ bg: "green.600" }}
             >
               <Icon>
                 <IoMdClose />

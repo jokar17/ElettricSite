@@ -7,10 +7,11 @@ import {
   Input,
   Textarea,
   VStack,
-  HStack,
 } from "@chakra-ui/react";
 import { useState } from "react";
 import * as yup from "yup";
+import ContattiHead from "./components/contattiHead";
+import { Toaster, toaster } from "@/components/ui/toaster";
 
 // Schema di validazione aggiornato (telefono opzionale)
 const schema = yup.object().shape({
@@ -38,89 +39,106 @@ export default function Contatti() {
   const [oggetto, setOggetto] = useState("");
   const [note, setNote] = useState("");
   const [errors, setErrors] = useState({});
+  const [success, setSuccess] = useState("");
+  const [loading, setLoading] = useState(false);
 
   const submit = async (e) => {
     e.preventDefault();
+    setSuccess("");
+    setLoading(true);
     try {
       await schema.validate(
         { name: nome, email, phone, oggetto, notes: note },
         { abortEarly: false }
       );
       setErrors({});
-      console.log("Validazione riuscita", {
-        nome,
-        email,
-        phone,
-        oggetto,
-        note,
+
+      const response = await fetch("http://localhost:3001/api/send", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          name: nome,
+          email: email,
+          phone: phone,
+          oggetto: oggetto,
+          notes: note,
+        }),
       });
-      // Invia i dati al backend per l'invio dell'email (es. con Nodemailer)
+
+      if (response.ok) {
+        setSuccess("Messaggio inviato con successo!");
+        console.log("toast success");
+
+        toaster.create({
+          title: "Messaggio inviato.",
+          description:
+            "Grazie per averci contattato! Ti risponderemo al più presto.",
+          type: "success",
+          duration: 5000,
+          meta: { closable: true },
+        });
+        // Pulisci i campi
+        setNome("");
+        setEmail("");
+        setPhone("");
+        setOggetto("");
+        setNote("");
+      } else {
+        const errorMessage = await response.text();
+        throw new Error(
+          `Errore dal server (${response.status}): ${errorMessage}`
+        );
+      }
     } catch (err) {
       const errorObj = {};
-      err.inner.forEach((error) => {
-        errorObj[error.path] = error.message;
-      });
-      setErrors(errorObj);
-      console.log("Errore di validazione", errorObj);
+      if (err.name === "ValidationError" && err.inner) {
+        err.inner.forEach((error) => {
+          errorObj[error.path] = error.message;
+        });
+        setErrors(errorObj);
+      } else {
+        toaster.create({
+          title: "Errore durante l'invio.",
+          description: err.message,
+          type: "error",
+          duration: 5000,
+          meta: { closable: true },
+        });
+        setErrors({ general: err.message });
+      }
+      console.error("Errore di invio", err);
+    } finally {
+      setLoading(false);
     }
   };
 
   return (
-    <Container maxW="7xl" py={10}>
-      {/* 1. Sezione Dati Aziendali e Contatti Rapidi */}
-      <Box p={6} borderWidth="1px" borderRadius="md" boxShadow="sm" mb={10}>
-        <Heading as="h2" size="lg" mb={4} textAlign="center">
-          Dati Aziendali
-        </Heading>
-        <VStack spacing={2} mb={4} align="start">
-          <Text>
-            <strong>Indirizzo:</strong> Via Roma, 123, Milano, Italia
-          </Text>
-          <Text>
-            <strong>Email:</strong> sito@email.com
-          </Text>
-          <Text>
-            <strong>Telefono:</strong> +39 0123 456789
-          </Text>
-          <Text>
-            <strong>Orari:</strong> Lun-Ven 9:00 - 18:00
-          </Text>
-        </VStack>
-        <HStack justify="center" spacing={4}>
-          <Button
-            as="a"
-            colorScheme="green"
-            href="https://wa.me/39123456789"
-            target="_blank"
-          >
-            Chatta su WhatsApp
-          </Button>
-          <Button
-            as="a"
-            colorScheme="blue"
-            href="https://t.me/TUO_USERNAME"
-            target="_blank"
-          >
-            Scrivici su Telegram
-          </Button>
-        </HStack>
-      </Box>
+    <Container
+      maxW="container.xl"
+      py={{ base: 6, md: 10 }}
+      px={{ base: 4, md: 8 }}
+    >
+      {/* 1. Dati aziendali */}
+      <ContattiHead />
 
-      {/* 2. Sezione Form di Contatto */}
+      {/* 2. Form */}
       <Box
         as="form"
-        p={6}
+        p={{ base: 4, md: 6 }}
         borderWidth="1px"
         borderRadius="md"
         boxShadow="md"
         onSubmit={submit}
-        mb={10}
+        mb={{ base: 8, md: 10 }}
       >
-        <Heading as="h2" size="lg" mb={4}>
+        <Heading as="h2" size={{ base: "md", md: "lg" }} mb={4}>
           Contattaci
         </Heading>
+
         <VStack spacing={4} align="stretch">
-          {/* Campo Nome */}
+          {/* Nome */}
           <Box>
             <Text mb={1}>Nome e Cognome</Text>
             <Input
@@ -136,7 +154,7 @@ export default function Contatti() {
             )}
           </Box>
 
-          {/* Campo Email */}
+          {/* Email */}
           <Box>
             <Text mb={1}>Email</Text>
             <Input
@@ -153,7 +171,7 @@ export default function Contatti() {
             )}
           </Box>
 
-          {/* Campo Telefono */}
+          {/* Telefono */}
           <Box>
             <Text mb={1}>Telefono (opzionale)</Text>
             <Input
@@ -169,7 +187,7 @@ export default function Contatti() {
             )}
           </Box>
 
-          {/* Campo Oggetto */}
+          {/* Oggetto */}
           <Box>
             <Text mb={1}>Oggetto</Text>
             <Input
@@ -185,7 +203,7 @@ export default function Contatti() {
             )}
           </Box>
 
-          {/* Campo Messaggio */}
+          {/* Messaggio */}
           <Box>
             <Text mb={1}>Messaggio</Text>
             <Textarea
@@ -201,26 +219,59 @@ export default function Contatti() {
             )}
           </Box>
         </VStack>
-        {Object.keys(errors).length > 0 && (
+
+        {/* Messaggi di errore/successo */}
+        {errors.general && (
+          <Text color="red.500" mt={4}>
+            Messaggio non inviato. Riprovare più tardi.
+          </Text>
+        )}
+
+        {Object.keys(errors).length > 0 && !errors.general && (
           <Text color="red.500" mt={4}>
             Alcuni campi non sono validi. Controllali per favore.
           </Text>
         )}
-        <Button type="submit" colorScheme="blue" mt={6}>
+
+        {success && (
+          <Text color="green.500" mt={4}>
+            {success}
+          </Text>
+        )}
+
+        {/* Bottone Invia */}
+        <Button
+          type="submit"
+          colorScheme="blue"
+          mt={6}
+          isLoading={loading}
+          loadingText="Invio in corso..."
+          width={{ base: "100%", md: "auto" }}
+        >
           Invia
         </Button>
       </Box>
 
-      {/* 3. Sezione Mappa */}
-      <Box mb={10}>
-        <Heading as="h2" size="lg" mb={4} textAlign="center">
+      {/* 3. Mappa */}
+      <Box mb={{ base: 8, md: 10 }}>
+        <Heading
+          as="h2"
+          size={{ base: "md", md: "lg" }}
+          mb={4}
+          textAlign="center"
+        >
           Dove Siamo
         </Heading>
-        <Box boxShadow="sm" borderRadius="md" overflow="hidden">
+        <Box
+          boxShadow="sm"
+          borderRadius="md"
+          overflow="hidden"
+          height={{ base: "250px", md: "300px" }}
+        >
           <iframe
             title="Posizione Aziendale"
             width="100%"
-            height="300"
+            height="100%"
             style={{ border: 0 }}
             loading="lazy"
             allowFullScreen
@@ -228,6 +279,8 @@ export default function Contatti() {
           ></iframe>
         </Box>
       </Box>
+
+      <Toaster />
     </Container>
   );
 }
