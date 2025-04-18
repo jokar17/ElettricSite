@@ -10,7 +10,7 @@ import {
 } from "@chakra-ui/react";
 import { useState } from "react";
 import * as yup from "yup";
-import ContattiHead from "./components/contattiHead";
+import ContattiHead from "./components/ContattiHead";
 import { Toaster, toaster } from "@/components/ui/toaster";
 
 // Schema di validazione aggiornato (telefono opzionale)
