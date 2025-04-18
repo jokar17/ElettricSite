@@ -1,7 +1,7 @@
 import { Box, Container, Flex } from "@chakra-ui/react";
-import brand1 from "../../../../../../logo partners/dahaua.jpg";
-import brand2 from "../../../../../../logo partners/everfocus.jpg";
-import brand3 from "../../../../../../logo partners/presma.jpg";
+import brand1 from "../../../assets/dahaua.jpg";
+import brand2 from "../../../assets/everfocus.jpg";
+import brand3 from "../../../assets/presma.jpg";
 
 export default function () {
   return (

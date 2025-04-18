@@ -2,11 +2,11 @@ import { Box, Center, Container, Flex, Text } from "@chakra-ui/react";
 import React, { useRef, useState } from "react";
 // Import Swiper React components
 import { Swiper, SwiperSlide } from "swiper/react";
-import proget from "../../../../../../immagini servizi/progettazione.jpg";
-import messa from "../../../../../../immagini servizi/messa-in-opera.jpg";
-import software from "../../../../../../immagini servizi/software.jpg";
-import assistenza from "../../../../../../immagini servizi/assistenza.jpg";
-import consulenza from "../../../../../../immagini servizi/consulenza_tecnica.jpg";
+import proget from "../../../assets/progettazione.jpg";
+import messa from "../../../assets/messa-in-opera.jpg";
+import software from "../../../assets/software.jpg";
+import assistenza from "../../../assets/assistenza.jpg";
+import consulenza from "../../../assets/consulenza_tecnica.jpg";
 
 // Import Swiper styles
 import "swiper/css";

@@ -9,8 +9,8 @@ import {
   Flex,
 } from "@chakra-ui/react";
 
-import foto1 from "../../../../../../prodotti/revisioni-industriali.jpg";
-import foto2 from "../../../../../../prodotti/quadri-di-distribuzione.jpg";
+import foto1 from "../../../assets/revisioni-industriali.jpg";
+import foto2 from "../../../assets/quadri-di-distribuzione.jpg";
 
 export default function Interventi() {
   return (

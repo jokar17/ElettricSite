@@ -13,7 +13,7 @@ import {
 } from "@chakra-ui/react";
 import { Link as RouterLink } from "react-router-dom";
 import { IoMdContacts } from "react-icons/io";
-import logo from "./../../../../../../logo.jpg";
+import logo from "../../../assets/logo.jpg";
 
 const CustomLink = ({ children, to, ...props }) => {
   return (

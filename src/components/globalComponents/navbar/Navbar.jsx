@@ -5,7 +5,8 @@ import { IoMenu } from "react-icons/io5";
 import { IoMdClose } from "react-icons/io";
 import ToggleMode from "./../ToggleMode";
 
-import logo from "./../../../../../../logo.jpg";
+import logo from "../../../assets/logo.jpg";
+
 import { Link, useLocation } from "react-router-dom";
 
 const Logo = (props) => {
