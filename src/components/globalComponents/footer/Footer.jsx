@@ -9,10 +9,10 @@ import {
   Button,
   Icon,
   Container,
+  Flex,
 } from "@chakra-ui/react";
 import { Link as RouterLink } from "react-router-dom";
-import { CiMenuBurger } from "react-icons/ci";
-import { IoMdClose } from "react-icons/io";
+import { IoMdContacts } from "react-icons/io";
 import logo from "./../../../../../../logo.jpg";
 
 const CustomLink = ({ children, to, ...props }) => {
@@ -25,14 +25,14 @@ const CustomLink = ({ children, to, ...props }) => {
 
 const Footer = () => {
   return (
-    <Container maxW="container.lg">
+    <Container maxWidth="container.lg">
       <Box p={{ base: 5, md: 8 }} marginInline="auto">
         <Stack
           spacing={{ base: 8, md: 0 }}
           justifyContent="space-between"
           direction={{ base: "column", md: "row" }}
         >
-          <Box maxW="300px">
+          <Box maxWidth="300px">
             <Link href="https://templateskart.com" isExternal>
               <Image w="100px" src={logo} alt="TemplatesKart Logo" />
             </Link>
@@ -44,9 +44,8 @@ const Footer = () => {
 
           <FooterSection title="Naviga">
             <CustomLink to="/">Home</CustomLink>
-            <CustomLink to="/about">chi siamo</CustomLink>
-            <CustomLink to="/contact">servizi</CustomLink>
-            <CustomLink href="#">contatti</CustomLink>
+            <CustomLink to="/about">Chi siamo</CustomLink>
+            <CustomLink to="/contact">Contatti</CustomLink>
           </FooterSection>
 
           <FooterSection title="Contatti">
@@ -85,13 +84,13 @@ const Footer = () => {
               to="/contact"
               rounded="md"
               color="white"
-              bg="green.500"
-              _hover={{ bg: "green.600" }}
+              bg="blue.500"
+              _hover={{ bg: "blue.600" }}
             >
-              <Icon>
-                <IoMdClose />
-              </Icon>
-              Contattaci
+              <Flex align="center" gap={2} pt={2}>
+                <Icon as={IoMdContacts} boxSize={5} mr={2} />
+                <Text>Contattaci</Text>
+              </Flex>
             </Button>
           </Stack>
         </Stack>

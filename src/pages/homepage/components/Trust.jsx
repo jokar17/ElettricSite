@@ -1,4 +1,5 @@
 import { Box, Button, Center, Flex, Text } from "@chakra-ui/react";
+import { Link } from "react-router-dom";
 
 export default function Trust() {
   return (
@@ -14,7 +15,7 @@ export default function Trust() {
             tensione. Ha sede nel complesso industriale di Torba di Gornate in
             Provincia di Varese.
           </Text>
-          <Button size="xl" my="16">
+          <Button as={Link} to="/about" size="xl" my="16">
             scropri di più su di noi
           </Button>
         </Flex>

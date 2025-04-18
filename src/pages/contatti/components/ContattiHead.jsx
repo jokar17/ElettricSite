@@ -9,9 +9,9 @@ import {
   useBreakpointValue,
 } from "@chakra-ui/react";
 import { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion, AnimatePresence } from "motion/react";
 
-const MotionBox = motion(Box);
+const MotionBox = motion.create(Box);
 
 export default function NewContatti() {
   const [activePanel, setActivePanel] = useState("visit");

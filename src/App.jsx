@@ -9,7 +9,6 @@ import Home from "./pages/homepage/Home";
 import { BrowserRouter, Route, Routes, useLocation } from "react-router-dom";
 import { About } from "./pages/aboutUs/About";
 import Contatti from "./pages/contatti/Contatti";
-import NewContatti from "./pages/contatti/NewContatti";
 
 function App() {
   const ScrollToTop = () => {
@@ -30,7 +29,6 @@ function App() {
             <Route exact path="/" element={<Home />} />
             <Route path="/about" element={<About />} />
             <Route path="/contact" element={<Contatti />} />
-            <Route path="/contactNew" element={<NewContatti />} />
           </Routes>
         </div>
         <Footer />

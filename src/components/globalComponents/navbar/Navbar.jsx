@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { Box, Flex, Text, Stack, Container } from "@chakra-ui/react";
 import { Icon } from "@chakra-ui/react";
-import { CiMenuBurger } from "react-icons/ci";
+import { IoMenu } from "react-icons/io5";
 import { IoMdClose } from "react-icons/io";
 import ToggleMode from "./../ToggleMode";
 
@@ -20,12 +20,12 @@ const MenuToggle = ({ toggle, isOpen }) => {
   return (
     <Box display={{ base: "block", md: "none" }} onClick={toggle}>
       {isOpen ? (
-        <Icon>
-          <IoMdClose />
+        <Icon style={{ fontSize: "24px" }}>
+          <IoMdClose color="black" />
         </Icon>
       ) : (
-        <Icon>
-          <CiMenuBurger />
+        <Icon style={{ fontSize: "24px" }}>
+          <IoMenu color="black" />
         </Icon>
       )}
     </Box>
@@ -35,7 +35,7 @@ const MenuToggle = ({ toggle, isOpen }) => {
 const MenuItem = ({ children, to = "/", ...rest }) => {
   return (
     <Link to={to} {...rest}>
-      <Text display="block" color="black">
+      <Text display="block" color="black" mx={2} fontWeight="500">
         {children}
       </Text>
     </Link>
@@ -59,7 +59,6 @@ const MenuLinks = ({ isOpen }) => {
         <MenuItem to="/">Home</MenuItem>
         <MenuItem to="/about">Chi siamo</MenuItem>
         <MenuItem to="/contact">Contatti</MenuItem>
-        <MenuItem to="/contactNew">Contatti 2</MenuItem>
       </Stack>
     </Box>
   );
@@ -93,10 +92,10 @@ const NavBar = (props) => {
   }, [location]);
 
   return (
-    <Container maxW="Container.xl">
+    <Container maxWidth="Container.xl">
       <NavBarContainer {...props}>
         <Logo w="100px" lg={{ w: "300px" }} />
-        <ToggleMode />
+        {/*<ToggleMode />*/}
         <MenuToggle toggle={toggle} isOpen={isOpen} />
         <MenuLinks isOpen={isOpen} />
       </NavBarContainer>

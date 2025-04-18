@@ -48,7 +48,7 @@ export function About() {
       </Box>
 
       {/* Contenuto principale */}
-      <Container maxW="container.lg" py={10}>
+      <Container maxWidth="container.lg" py={10}>
         <Stack spacing={10}>
           {/* Sezione Presentazione */}
           <Box my="8">
