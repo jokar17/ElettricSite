@@ -3,7 +3,6 @@ import { Box, Flex, Text, Stack, Container } from "@chakra-ui/react";
 import { Icon } from "@chakra-ui/react";
 import { IoMenu } from "react-icons/io5";
 import { IoMdClose } from "react-icons/io";
-import ToggleMode from "./../ToggleMode";
 
 import logo from "../../../assets/logo.jpg";
 
@@ -96,7 +95,7 @@ const NavBar = (props) => {
     <Container maxWidth="Container.xl">
       <NavBarContainer {...props}>
         <Logo w="100px" lg={{ w: "300px" }} />
-        {/*<ToggleMode />*/}
+
         <MenuToggle toggle={toggle} isOpen={isOpen} />
         <MenuLinks isOpen={isOpen} />
       </NavBarContainer>
