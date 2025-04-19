@@ -1,9 +1,13 @@
-import { ChakraProvider, defaultSystem } from "@chakra-ui/react";
+import { ChakraProvider, createSystem, defaultConfig } from "@chakra-ui/react";
 import { ColorModeProvider } from "./color-mode";
+
+const system = createSystem(defaultConfig, {
+  disableLayers: true,
+});
 
 export function Provider(props) {
   return (
-    <ChakraProvider value={defaultSystem}>
+    <ChakraProvider value={system}>
       <ColorModeProvider {...props} forcedTheme="light" />
     </ChakraProvider>
   );
