@@ -116,7 +116,7 @@ export default function Contatti() {
 
   return (
     <Container
-      maxWidth="container.xl"
+      maxWidth="breakpoint-xl"
       py={{ base: 6, md: 10 }}
       px={{ base: 4, md: 8 }}
     >

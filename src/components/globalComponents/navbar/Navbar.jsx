@@ -92,7 +92,7 @@ const NavBar = (props) => {
   }, [location]);
 
   return (
-    <Container maxWidth="Container.xl">
+    <Container maxW="breakpoint-2xl">
       <NavBarContainer {...props}>
         <Logo w="100px" lg={{ w: "300px" }} />
 

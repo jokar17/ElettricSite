@@ -25,7 +25,7 @@ const CustomLink = ({ children, to, ...props }) => {
 
 const Footer = () => {
   return (
-    <Container maxWidth="container.lg">
+    <Container maxWidth="breakpoint-2xl">
       <Box p={{ base: 5, md: 8 }} marginInline="auto">
         <Stack
           spacing={{ base: 8, md: 0 }}

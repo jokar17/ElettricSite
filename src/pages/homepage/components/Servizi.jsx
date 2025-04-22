@@ -66,7 +66,7 @@ function Slide({ titolo, image, descrizione }) {
 
 export default function Servizi() {
   return (
-    <Container maxW="container.xl">
+    <Container maxW="breakpoint-2xl">
       <Center>
         <Text pt="12" pb="4" textStyle="5xl">
           I nostri servizi
