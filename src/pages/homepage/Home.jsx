@@ -5,11 +5,12 @@ import Servizi from "./components/Servizi";
 import Trust from "./components/Trust";
 import Interventi from "./components/Interventi";
 import Contattaci from "./components/Contattaci";
+import HeroProva from "./components/HeroProva";
 
 export default function Home() {
   return (
     <Box>
-      <HeroSection />
+      <HeroProva />
       <BrandSection />
       <Servizi />
       <Trust />

@@ -16,6 +16,7 @@ import "swiper/css/navigation";
 import "./stile.css";
 
 import { Pagination, Navigation, Autoplay } from "swiper/modules";
+import { Link } from "react-router-dom";
 
 const arraySlide = [
   {
@@ -86,7 +87,7 @@ export default function Servizi() {
           }}
           navigation={true}
           modules={[Pagination, Navigation, Autoplay]}
-          className="mySwiper"
+          className="swiper"
           breakpoints={{
             // Schermi piccoli (smartphone)
             250: {
@@ -109,11 +110,13 @@ export default function Servizi() {
             const { titolo, image, descrizione } = item;
             return (
               <SwiperSlide key={titolo}>
-                <Slide
-                  titolo={titolo}
-                  image={image}
-                  descrizione={descrizione}
-                />
+                <Link to={`/servizi/${titolo.replaceAll(" ", "-")}`}>
+                  <Slide
+                    titolo={titolo}
+                    image={image}
+                    descrizione={descrizione}
+                  />
+                </Link>
               </SwiperSlide>
             );
           })}

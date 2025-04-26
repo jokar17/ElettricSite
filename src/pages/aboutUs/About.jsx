@@ -1,7 +1,6 @@
 import {
   Box,
   Container,
-  Flex,
   Grid,
   Heading,
   Image,
@@ -11,15 +10,14 @@ import {
 } from "@chakra-ui/react";
 
 export function About() {
-  // Determiniamo la direzione del grid in base alla dimensione dello schermo
   const gridTemplate = useBreakpointValue({
-    base: "1fr", // per schermi piccoli, una colonna
-    md: "repeat(2, 1fr)", // per tablet e desktop, due colonne
+    base: "1fr",
+    md: "repeat(2, 1fr)",
   });
 
   return (
     <>
-      {/* Header con background a tutta larghezza */}
+      {/* Header */}
       <Box
         w="100%"
         h={["300px", "400px"]}
@@ -29,7 +27,6 @@ export function About() {
         bgSize="cover"
         position="relative"
       >
-        {/* Overlay semi-trasparente */}
         <Box
           position="absolute"
           top="0"
@@ -47,23 +44,23 @@ export function About() {
         </Box>
       </Box>
 
-      {/* Contenuto principale */}
-      <Container maxWidth="container.lg" py={10}>
+      {/* Contenuto */}
+      <Container maxWidth="breakpoint-2xl" py={10}>
         <Stack spacing={10}>
-          {/* Sezione Presentazione */}
+          {/* Presentazione */}
           <Box my="8">
             <Text fontSize="lg" textAlign="justify">
-              FUTUR ELETTRA è un’azienda giovane e moderna, inserita nel settore
-              dell'automazione, che trasforma idee e progetti in realtà
-              concrete. Nasce dall'esperienza nella costruzione di
-              apparecchiature per automazione, controllo e gestione robotica, in
-              particolare per lo stampaggio delle materie plastiche. Se
-              desiderate il meglio in fatto di automazione, noi siamo in grado
-              di realizzare soluzioni personalizzate e di alta qualità.
+              FUTUR ELETTRA è un’azienda italiana giovane, radicata nella
+              tradizione ma sempre proiettata al futuro. Specializzata in
+              automazione industriale, soluzioni di distribuzione energetica e
+              impianti di sicurezza, trasforma le tue idee in sistemi
+              performanti e su misura. Collaboriamo con grandi imprese e realtà
+              private, garantendo la massima affidabilità e un’assistenza
+              post-vendita dedicata.
             </Text>
           </Box>
 
-          {/* Sezione Punti di Forza */}
+          {/* Punti di Forza */}
           <Box my="8">
             <Heading as="h2" size="lg" mb={6} textAlign="center">
               I Nostri Punti di Forza
@@ -72,34 +69,36 @@ export function About() {
               <Box>
                 <Image
                   src="https://placehold.co/600x400"
-                  alt="Processo di costruzione"
+                  alt="Distribuzione e Automazione"
                   borderRadius="md"
                   objectFit="cover"
                 />
               </Box>
               <Box>
                 <Stack spacing={4}>
-                  <Text fontWeight="bold">COSTRUZIONE</Text>
+                  <Text fontWeight="bold">Distribuzione & Automazione</Text>
                   <Text textAlign="justify">
-                    Una perfetta organizzazione dei cicli produttivi, procedure
-                    di approvvigionamento e montaggio garantiscono la
-                    realizzazione delle commesse nei tempi previsti e con la
-                    massima qualità. Progettiamo e forniamo quadri e impianti
-                    chiavi in mano, completi di documentazione e certificazioni.
+                    Progettiamo e realizziamo sistemi integrati di distribuzione
+                    elettrica e automazione per linee produttive, studiati ad
+                    hoc per ogni cliente. L’organizzazione puntuale dei
+                    processi, unita all’uso di componentistica di prima scelta,
+                    assicura efficienza, riduzione dei fermi macchina e rapidità
+                    di installazione.
                   </Text>
-                  <Text fontWeight="bold">COLLAUDO & SERVICE</Text>
+                  <Text fontWeight="bold">Sicurezza & Antifurti</Text>
                   <Text textAlign="justify">
-                    Effettuiamo collaudi accurati in base alle normative
-                    EN60204-1, con prove funzionali, elettriche e di sicurezza.
-                    Inoltre, offriamo un servizio completo di messa in marcia,
-                    assistenza post-vendita e retrofit di macchinari.
+                    Dalla progettazione all’installazione di impianti di allarme
+                    e videosorveglianza, offriamo soluzioni di sicurezza
+                    avanzate per aziende e privati. Tecnologie smart, controllo
+                    remoto 24/7 e manutenzione programmata ti garantiscono
+                    protezione costante e serenità assoluta.
                   </Text>
                 </Stack>
               </Box>
             </Grid>
           </Box>
 
-          {/* Sezione Retrofitting */}
+          {/* Retrofitting */}
           <Box my="8">
             <Heading as="h2" size="lg" mb={6} textAlign="center">
               Retrofitting
@@ -108,17 +107,16 @@ export function About() {
               <Box>
                 <Stack spacing={4}>
                   <Text textAlign="justify">
-                    In un’epoca in cui la produzione e la riduzione dei costi si
-                    evolvono, il retrofitting consente di rinnovare macchinari
-                    obsoleti. Rigeneriamo strutture metalliche e installiamo
-                    componentistica di ultima generazione, offrendo soluzioni
-                    complete, dalla sostituzione del sistema di controllo alla
-                    revisione completa del bordomacchina.
+                    Rinnova i tuoi macchinari obsoleti con interventi di
+                    retrofitting studiati per prolungarne la vita e aumentarne
+                    le prestazioni. Rigeneriamo strutture meccaniche,
+                    aggiorniamo sistemi di controllo e integriamo
+                    componentistica di ultima generazione, ottenendo risultati
+                    da industria 4.0 a costi contenuti.
                   </Text>
                   <Text textAlign="justify">
-                    Il nostro intervento permette di ottenere performance
-                    elevate a costi contenuti, mantenendo alti standard di
-                    qualità e sicurezza.
+                    Con FUTUR ELETTRA, investi nel futuro del tuo parco macchine
+                    senza sostituire l’intero impianto.
                   </Text>
                 </Stack>
               </Box>
@@ -133,11 +131,18 @@ export function About() {
             </Grid>
           </Box>
 
-          {/* Galleria Immagini */}
+          {/* Galleria */}
           <Box>
             <Heading as="h2" size="lg" mb={6} textAlign="center">
               La Nostra Galleria
             </Heading>
+            <Text mb={6} textAlign="center">
+              Scopri alcune delle nostre realizzazioni: impianti automatizzati,
+              quadri di distribuzione, postazioni di controllo, sistemi
+              antifurto e molto altro. Ogni immagine racconta la cura dei
+              dettagli, la qualità dei materiali e la passione che mettiamo in
+              ogni progetto.
+            </Text>
             <Grid
               templateColumns={{
                 base: "repeat(1, 1fr)",
@@ -146,42 +151,15 @@ export function About() {
               }}
               gap={4}
             >
-              <Image
-                src="https://placehold.co/400x300"
-                alt="Gallery Image 1"
-                borderRadius="md"
-                objectFit="cover"
-              />
-              <Image
-                src="https://placehold.co/400x300"
-                alt="Gallery Image 2"
-                borderRadius="md"
-                objectFit="cover"
-              />
-              <Image
-                src="https://placehold.co/400x300"
-                alt="Gallery Image 3"
-                borderRadius="md"
-                objectFit="cover"
-              />
-              <Image
-                src="https://placehold.co/400x300"
-                alt="Gallery Image 4"
-                borderRadius="md"
-                objectFit="cover"
-              />
-              <Image
-                src="https://placehold.co/400x300"
-                alt="Gallery Image 5"
-                borderRadius="md"
-                objectFit="cover"
-              />
-              <Image
-                src="https://placehold.co/400x300"
-                alt="Gallery Image 6"
-                borderRadius="md"
-                objectFit="cover"
-              />
+              {[...Array(6)].map((_, i) => (
+                <Image
+                  key={i}
+                  src={`https://placehold.co/400x300`}
+                  alt={`Gallery Image ${i + 1}`}
+                  borderRadius="md"
+                  objectFit="cover"
+                />
+              ))}
             </Grid>
           </Box>
         </Stack>
